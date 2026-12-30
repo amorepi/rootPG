@@ -1,0 +1,60 @@
+{{define "database-panel"}}
+<div class="mt-5 mb-5">
+  <h4 class="fw-bold text-dark border-bottom pb-2 mb-2 fs-5">Database</h4>
+  <div class="row g-2">
+    {{range .}}
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card border shadow-sm bg-white h-100">
+        <div class="card-body d-flex align-items-center justify-content-start p-2">
+          <a href="{{.Href}}" class="btn btn-primary px-4 fw-medium shadow-sm w-100 text-truncate">
+            {{.Label}}
+          </a>
+        </div>
+      </div>
+    </div>
+    {{end}}
+  </div>
+</div>
+{{end}}
+
+{{define "database-users-view"}}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10">
+      <div class="mb-4 pb-2 border-bottom">
+        <h1 class="h3 fw-bold text-dark m-0">{{.Titolo}}</h1>
+      </div>
+      {{if .Errore}}
+      <div class="alert alert-danger">{{.Errore}}</div>
+      {{else}}
+      <div class="card border shadow-sm bg-white">
+        <div class="table-responsive">
+          <table class="table table-hover table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                {{range .Data.Columns}}
+                <th class="text-uppercase small">{{.}}</th>
+                {{end}}
+              </tr>
+            </thead>
+            <tbody>
+              {{range .Data.Rows}}
+              <tr>
+                {{range .}}
+                <td>{{.}}</td>
+                {{end}}
+              </tr>
+              {{else}}
+              <tr>
+                <td colspan="{{len .Data.Columns}}" class="text-center text-muted py-3">Nessun utente trovato.</td>
+              </tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</div>
+{{end}}

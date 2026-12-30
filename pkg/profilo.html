@@ -1,0 +1,102 @@
+{{define "layout-body"}}
+<div class="container py-4">
+  <div class="mb-4">
+    <h2 class="mb-0">Profilo Utente</h2>
+  </div>
+
+  {{if .Errore}}
+  <div class="alert alert-danger">{{.Errore}}</div>
+  {{end}}
+  {{if .Messaggio}}
+  <div class="alert alert-success">{{.Messaggio}}</div>
+  {{end}}
+
+  <form action="/profile" method="POST" enctype="multipart/form-data">
+    <div class="row g-4">
+      <!-- Colonna Foto Profilo -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center d-flex flex-column align-items-center justify-content-center">
+            <img id="avatarPreview"
+                 src="/img/{{.AvatarUrl}}"
+                 alt="Foto Profilo"
+                 class="rounded-circle border mb-3"
+                 style="width: 140px; height: 140px; object-fit: cover;">
+
+            <h5 class="card-title text-capitalize mb-1">{{.Data.Nome}} {{.Data.Cognome}}</h5>
+            <span class="badge bg-success mb-2">{{.UserRole}}</span>
+            <p class="text-muted small mb-3">
+              Registrato il {{.Data.CreatoIl.Format "02/01/2006 15:04"}}
+            </p>
+
+            <div class="w-100 mb-2">
+              <input type="file" name="avatar" id="avatarInput" class="form-control form-control-sm"
+                     accept="image/jpeg,image/png,image/webp">
+            </div>
+
+            {{if .Data.PathPhoto}}
+            <button type="submit" formaction="/profile/avatar/delete" formnovalidate class="btn btn-danger btn-sm w-100 mt-2">
+              Rimuovi Foto
+            </button>
+            {{end}}
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonna Dati Anagrafici -->
+      <div class="col-md-8">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white">
+            <h5 class="mb-0">Dati Anagrafici</h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nome *</label>
+                <input type="text" name="nome" class="form-control" value="{{.Data.Nome}}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Cognome *</label>
+                <input type="text" name="cognome" class="form-control" value="{{.Data.Cognome}}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email *</label>
+                <input type="email" name="email" class="form-control" value="{{.Data.Email}}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Cellulare</label>
+                <input type="text" name="cellulare" class="form-control" value="{{.Data.Cellulare}}">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Ruolo</label>
+                <input type="text" class="form-control" value="{{.Data.Ruolo}}" disabled>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Stato Account</label>
+                <input type="text" class="form-control" value="{{if .Data.Attivo}}Attivo{{else}}Disattivato{{end}}" disabled>
+              </div>
+            </div>
+
+            <div class="mt-4 text-end">
+              <button type="submit" class="btn btn-primary">Salva Modifiche</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+document.getElementById('avatarInput')?.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    document.getElementById('avatarPreview').src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+</script>
+{{end}}

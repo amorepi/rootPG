@@ -1,0 +1,26 @@
+# Eseguibili compilati
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/*
+!bin/migrations/
+
+# File di test e coperture
+*.test
+*.txt
+*.out
+
+# File di configurazione e log locali
+.env
+*.env
+*.log
+.DS_Store
+
+# File di configurazione degli IDE
+.idea/
+.vscode/
+
+# Foto profilo caricate dagli utenti
+html/img/u_*

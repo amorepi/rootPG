@@ -1,0 +1,14 @@
+{{define "dashboard-main"}}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10">
+      <div class="mb-4 pb-2 border-bottom">
+        <h1 class="h2 fw-bold text-dark m-0">Informazioni generali</h1>
+      </div>
+      {{template "resources-panel" .Data.Metrics}}
+      {{template "tools-panel" .Data.Tools}}
+      {{template "database-panel" .Data.Databases}}
+    </div>
+  </div>
+</div>
+{{end}}

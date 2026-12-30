@@ -1,0 +1,22 @@
+{{define "layout-body"}}
+<div class="row justify-content-center mt-5">
+  <div class="col-12 col-md-8 col-lg-6 text-center">
+    <div class="p-5 bg-white border rounded shadow-sm">
+      <h1 class="display-1 fw-bold text-secondary">Errore 500</h1>
+      <p class="text-secondary mb-4">Si è verificata un'anomalia imprevista. Al team di sviluppo è stata inviata una notifica per la risoluzione del problema.</p>
+    </div>
+  </div>
+</div>
+{{if and (not .Prod) .Data}}
+<div class="container mt-4" style="max-width: 850px;">
+    <div class="card border-danger shadow-sm">
+        <div class="card-header bg-danger text-white fw-bold">
+            Diagnostica Sviluppo (visibile solo in ambiente locale)
+        </div>
+        <div class="card-body bg-dark text-light">
+            <pre class="mb-0" style="white-space: pre-wrap; font-family: monospace; font-size: 0.9rem;">{{.Data}}</pre>
+        </div>
+    </div>
+</div>
+{{end}}
+{{end}}

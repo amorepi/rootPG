@@ -1,0 +1,31 @@
+{{define "layout-body"}}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card border-danger shadow-sm bg-white">
+        <div class="card-header bg-danger text-white fw-bold">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>Errore Interno di Esecuzione
+        </div>
+        <div class="card-body p-4">
+          {{if .Prod}}
+          <p class="fs-5 text-dark mb-3">
+            Il server ha riscontrato un'anomalia durante l'esecuzione.
+          </p>
+          <p class="text-muted mb-0">
+            I dettagli tecnici dell'eccezione sono stati registrati e isolati in attesa di risoluzione!
+          </p>
+          {{else}}
+          <div class="alert alert-warning mb-3">
+            <strong>Modalità Locale (Sviluppo):</strong> nessuna email inviata. Dettaglio traccia runtime:
+          </div>
+          {{if .Errore}}
+          <p class="fw-bold text-danger font-monospace mb-2">{{.Errore}}</p>
+          {{end}}
+          <pre class="bg-light p-3 border rounded font-monospace small mb-0" style="white-space: pre-wrap;">{{.Data}}</pre>
+          {{end}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}
